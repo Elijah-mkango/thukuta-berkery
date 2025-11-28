@@ -1,0 +1,130 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-title {
+  font-size: 42px;
+  color: blue;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+  animation: fadeIn 1.5s ease;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  gap: 20px;
+  animation: slideUp 1.2s ease;
+}
+
+.upload-box, .view-box {
+  flex: 1;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h2 { text-align: center; margin-bottom: 10px; }
+
+.file-input {
+  margin: 20px 0;
+  padding: 15px;
+  border: 2px dashed #777;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #fafafa;
+  text-align: center;
+}
+
+#preview img {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+#file-list { margin-top: 15px; }
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+.gallery img {
+  width: 100%;
+  border-radius: 10px;
+  transition: transform 0.3s;
+}
+.gallery img:hover { transform: scale(1.05); }
+
+/* Admin Dashboard */
+.admin-header {
+  text-align: center;
+  font-size: 20px;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #444;
+}
+.dashboard-box {
+  padding: 10px;
+  background: #f2f2f2;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* Buttons */
+.btn-about, .btn-logout {
+  padding: 10px 20px;
+  background: blue;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+.btn-logout { background: red; }
+
+/* Alerts */
+#alertBox {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 5px;
+  text-align: center;
+  font-weight: bold;
+}
+.success { background: #2ecc71; color: white; }
+.error { background: #e74c3c; color: white; }
+.info { background: #3498db; color: white; }
+
+/* Animations */
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@keyframes slideUp { from {transform:translateY(20px);opacity:0;} to {transform:translateY(0);opacity:1;} }
+
+/* Spinner */
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+  margin: 10px auto;
+}
+@keyframes spin { 0% { transform: rotate(0deg);} 100% { transform: rotate(360deg);} }
+
+.hidden { display: none; }
+
+/* Mobile */
+@media (max-width: 768px) {
+  .container { flex-direction: column; }
+  .main-title { font-size: 32px; }
+}
